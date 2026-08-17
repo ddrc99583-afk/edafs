@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if mode == 'edit' else 'New' }} Task — Task Manager{% endblock %}
+
+{% block content %}
+<h1>{{ 'Edit Task' if mode == 'edit' else 'New Task' }}</h1>
+
+<form class="task-form" method="post" action="{{ url_for('tasks.edit_task', task_id=task_id) if mode == 'edit' else url_for('tasks.new_task') }}">
+    <label for="title">Title *</label>
+    <input type="text" id="title" name="title" maxlength="150" required
+           value="{{ task.title if task else '' }}">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" maxlength="1000" rows="4">{{ task.description if task else '' }}</textarea>
+
+    <div class="field-row">
+        <div>
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                {% set current_status = task.status if task else 'pending' %}
+                <option value="pending" {% if current_status == 'pending' %}selected{% endif %}>Pending</option>
+                <option value="in_progress" {% if current_status == 'in_progress' %}selected{% endif %}>In progress</option>
+                <option value="done" {% if current_status == 'done' %}selected{% endif %}>Done</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="priority">Priority</label>
+            <select id="priority" name="priority">
+                {% set current_priority = task.priority if task else 'medium' %}
+                <option value="low" {% if current_priority == 'low' %}selected{% endif %}>Low</option>
+                <option value="medium" {% if current_priority == 'medium' %}selected{% endif %}>Medium</option>
+                <option value="high" {% if current_priority == 'high' %}selected{% endif %}>High</option>
+            </select>
+        </div>
+
+        <div>
+            <label for="due_date">Due date</label>
+            <input type="date" id="due_date" name="due_date"
+                   value="{{ task.due_date if task and task.due_date else '' }}">
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{{ 'Save changes' if mode == 'edit' else 'Create task' }}</button>
+        <a class="btn btn-ghost" href="{{ url_for('tasks.index') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
